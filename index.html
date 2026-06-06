@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>探险小岛 · 治愈之旅</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="在小岛上探索、冥想与休息，找到内心的平静。">
+</head>
+<body>
+  <div class="app-container island-theme">
+    <div class="splash-screen" id="splashScreen">
+      <div class="splash-content">
+        <div class="healing-logo">🏝️</div>
+        <h1>探险小岛</h1>
+        <p>小岛正在准备你的疗愈空间</p>
+        <div class="loading-bar" aria-hidden="true"><div class="loading-progress"></div></div>
+      </div>
+    </div>
+
+    <div class="main-app" id="mainApp">
+      <header class="app-header">
+        <div class="header-content">
+          <div>
+            <p class="greeting-label">小岛欢迎你</p>
+            <h1 class="app-title">探险小岛</h1>
+          </div>
+          <div class="header-info" aria-live="polite">
+            <span class="current-mood" id="currentMood">🌤️ 准备出发</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="tab-content active" id="home-tab">
+          <div class="home-container">
+            <div class="island-grid">
+              <div class="map-decoration shell"></div>
+              <div class="map-decoration boat"></div>
+              <div class="map-decoration path"></div>
+
+              <button class="island-tile" onclick="switchTab('home')" aria-label="营地">
+                <div class="tile-icon">🏕️</div>
+                <div class="tile-title">营地</div>
+                <div class="tile-note">起点营地，开始今天的岛屿探索。</div>
+              </button>
+
+              <button class="island-tile" onclick="switchTab('meditate')" aria-label="冥想">
+                <div class="tile-icon">🪵</div>
+                <div class="tile-title">冥想</div>
+                <div class="tile-note">燃起营火，静听自己的呼吸。</div>
+              </button>
+
+              <button class="island-tile" onclick="switchTab('emotion')" aria-label="日志">
+                <div class="tile-icon">📔</div>
+                <div class="tile-title">日志</div>
+                <div class="tile-note">写下今日心情，让它被温柔收藏。</div>
+              </button>
+
+              <button class="island-tile" onclick="switchTab('community')" aria-label="营火">
+                <div class="tile-icon">🔥</div>
+                <div class="tile-title">营火</div>
+                <div class="tile-note">匿名树洞，轻轻倾听他人的勇气。</div>
+              </button>
+
+              <div class="island-tile music-tile" id="musicTile">
+                <div class="tile-icon">🌊</div>
+                <div class="tile-title">海浪音乐</div>
+                <div class="tile-note">播放一段柔和海风，让心情慢下来。</div>
+                <div class="tile-controls">
+                  <button class="mini-btn" id="musicToggleBtn" onclick="openMusic()">▶</button>
+                  <button class="mini-btn" onclick="toggleMusicCard()" id="musicCollapseBtn">▾</button>
+                </div>
+                <div class="music-details" id="musicDetails">点击播放或折叠面板</div>
+              </div>
+
+              <button class="island-tile" onclick="switchTab('profile')" aria-label="我的">
+                <div class="tile-icon">🛶</div>
+                <div class="tile-title">我的</div>
+                <div class="tile-note">查看你的探索记录与小胜利。</div>
+              </button>
+            </div>
+
+            <div class="tips-card task-card">
+              <div class="task-header">
+                <span class="tag">今日任务</span>
+                <h3>🌱 今日可以完成的一件小事</h3>
+              </div>
+              <p class="task-subtitle">一个简单的小目标，带来轻松的前进感。</p>
+              <p id="dailyTaskTitle">稍等，正在为你挑选今日小事…</p>
+              <p id="dailyTaskWhy" class="muted-small"></p>
+              <div class="task-action-row">
+                <button class="btn-primary" id="taskDoneBtn" onclick="markTaskDone()">完成这件小事</button>
+                <button class="btn-secondary" id="taskAnotherBtn" onclick="regenerateDailyTask()">再换一条</button>
+              </div>
+            </div>
+
+            <article class="share-card home-share">
+              <div class="card-top-row">
+                <h3>匿名树洞 · 今日一句话</h3>
+                <span class="tag soft">匿名</span>
+              </div>
+              <p class="muted-small">如果你愿意，可以把一句心声写进营火，给自己一个轻柔的出口。</p>
+              <button class="btn-secondary" onclick="switchTab('community')">前往营火树洞</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-content" id="meditate-tab">
+          <div class="meditate-container">
+            <h2>🧘 岛上冥想</h2>
+            <article class="meditate-card">
+              <h3>🪵 营火引导</h3>
+              <p>围着营火呼吸，感受温暖和安全感。</p>
+              <button class="btn-primary btn-large" onclick="startMeditation('breathing')">开始营火冥想</button>
+            </article>
+            <article class="meditate-card">
+              <h3>🌅 海景冥想</h3>
+              <p>面向海洋，慢慢放松肩膀与呼吸。</p>
+              <button class="btn-primary btn-large" onclick="startMeditation('nature')">开始海景冥想</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-content" id="emotion-tab">
+          <div class="emotion-container">
+            <h2>📊 情绪日志</h2>
+            <article class="emotion-card">
+              <h3>今天感觉如何？</h3>
+              <div class="emotion-selector" role="radiogroup" aria-label="今天心情选择">
+                <button class="emotion-option" type="button" onclick="recordEmotion('happy')"><span class="emotion-emoji">😄</span><span>愉快</span></button>
+                <button class="emotion-option" type="button" onclick="recordEmotion('good')"><span class="emotion-emoji">😊</span><span>平和</span></button>
+                <button class="emotion-option" type="button" onclick="recordEmotion('neutral')"><span class="emotion-emoji">😐</span><span>普通</span></button>
+                <button class="emotion-option" type="button" onclick="recordEmotion('sad')"><span class="emotion-emoji">😔</span><span>沉重</span></button>
+              </div>
+            </article>
+            <article class="emotion-card">
+              <h3>写下你的心声</h3>
+              <textarea id="anxietyInput" class="text-area" placeholder="把现在的感受写下来..." aria-label="情绪输入"></textarea>
+              <button class="btn-primary" onclick="analyzeAnxiety()">获得建议</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-content" id="community-tab">
+          <div class="community-container">
+            <h2>🔥 营火社区</h2>
+            <article class="share-card">
+              <div class="card-top-row">
+                <h3>匿名树洞 · 营火旁的倾诉</h3>
+                <span class="tag soft">匿名</span>
+              </div>
+              <p class="muted-small">在这里你可以把心里的声音写进营火，岛民会以匿名方式看到它。</p>
+              <textarea class="share-input text-area" id="shareInput" placeholder="在营火旁匿名分享你的感受或一句话..." aria-label="分享输入"></textarea>
+              <div class="task-action-row" style="margin-top:14px;">
+                <button class="btn-primary" onclick="shareFeeling()">放入营火</button>
+                <button class="btn-secondary" onclick="loadCommunityPosts()">查看树洞</button>
+              </div>
+            </article>
+            <div class="community-posts" id="communityPosts"></div>
+          </div>
+        </section>
+
+        <section class="tab-content" id="profile-tab">
+          <div class="profile-container">
+            <h2>👤 船长日志</h2>
+            <article class="user-card">
+              <div class="user-avatar" aria-hidden="true">🛶</div>
+              <h3>小岛探险者</h3>
+              <p class="user-motto">收集记忆，点亮营火。</p>
+              <div class="user-stats">
+                <div class="stat-item"><div class="stat-value">18</div><div class="stat-label">探险次数</div></div>
+                <div class="stat-item"><div class="stat-value">8</div><div class="stat-label">连续打卡</div></div>
+              </div>
+            </article>
+            <article class="settings-card">
+              <h3>⚙️ 设置</h3>
+              <label class="switch-label"><span>深色模式</span><input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()"><span class="switch-slider"></span></label>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="主导航">
+        <button class="nav-btn active" data-tab="home" title="营地">🏕️<span>营地</span></button>
+        <button class="nav-btn" data-tab="meditate" title="冥想">🪵<span>冥想</span></button>
+        <button class="nav-btn" data-tab="emotion" title="情绪">📔<span>日志</span></button>
+        <button class="nav-btn" data-tab="community" title="营火">🔥<span>营火</span></button>
+        <button class="nav-btn" data-tab="profile" title="我的">🛶<span>我的</span></button>
+      </nav>
+    </div>
+
+    <div class="waves" aria-hidden="true">
+      <div class="wave wave1"></div>
+      <div class="wave wave2"></div>
+      <div class="wave wave3"></div>
+    </div>
+
+    <div class="modal" id="meditationModal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" onclick="closeMeditationModal()" aria-label="关闭">✕</button>
+        <h2 id="modalTitle">冥想开始</h2>
+        <div id="breathingAnimation" class="breathing-panel"><div class="breathing-circle"></div><p class="breathing-instruction" id="breathingText">呼气...</p><p class="meditation-timer">时间: <span id="meditationTime">0:00</span></p></div>
+        <div id="meditationContent" class="meditation-desc"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
